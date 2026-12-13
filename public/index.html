@@ -7,16 +7,19 @@
   <script src="/socket.io/socket.io.js"></script>
   <style>
     :root {
-      --bg-main: #e8f4fd;
-      --bg-card: #ffffff;
-      --primary: #0ea5e9;
-      --primary-dark: #0284c7;
-      --accent: #38bdf8;
-      --text-dark: #0f172a;
-      --text-muted: #475569;
-      --border: #bae6fd;
+      --bg-body: #060b14;
+      --bg-card: #0d1526;
+      --bg-input: #080e1a;
+      --primary: #38bdf8;
+      --primary-hover: #0ea5e9;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #1e293b;
+      --border-glow: rgba(56, 189, 248, 0.35);
       --danger: #ef4444;
+      --danger-hover: #dc2626;
       --success: #10b981;
+      --success-hover: #059669;
     }
 
     * {
@@ -27,23 +30,23 @@
     }
 
     body {
-      background: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 50%, #bae6fd 100%);
-      color: var(--text-dark);
+      background: radial-gradient(circle at top, #0c192e 0%, var(--bg-body) 70%);
+      color: var(--text-main);
       min-height: 100vh;
       padding: 20px;
     }
 
     .container {
-      max-width: 1050px;
+      max-width: 1060px;
       margin: 0 auto;
     }
 
     .header {
-      background: linear-gradient(135deg, #0284c7, #38bdf8);
-      color: #fff;
+      background: linear-gradient(135deg, #0b192c 0%, #102a45 100%);
+      border: 1px solid var(--border-glow);
       padding: 22px 26px;
       border-radius: 16px;
-      box-shadow: 0 10px 25px rgba(2, 132, 199, 0.25);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(56, 189, 248, 0.12);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -54,13 +57,15 @@
 
     .header h1 {
       font-size: 1.5rem;
-      letter-spacing: 1px;
+      letter-spacing: 1.2px;
       font-weight: 800;
+      color: var(--primary);
+      text-shadow: 0 0 12px rgba(56, 189, 248, 0.35);
     }
 
     .header p {
       font-size: 0.85rem;
-      opacity: 0.9;
+      color: var(--text-muted);
       margin-top: 4px;
     }
 
@@ -71,23 +76,25 @@
     }
 
     .badge {
-      background: rgba(255, 255, 255, 0.2);
-      backdrop-filter: blur(6px);
+      background: rgba(15, 23, 42, 0.85);
       padding: 6px 14px;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 600;
-      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: var(--text-main);
+      border: 1px solid var(--border-glow);
     }
 
     .badge.online {
-      background: #10b981;
-      border-color: #34d399;
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      border-color: #10b981;
     }
 
     .badge.offline {
-      background: #ef4444;
-      border-color: #f87171;
+      background: rgba(239, 68, 68, 0.15);
+      color: #f87171;
+      border-color: #ef4444;
     }
 
     .grid {
@@ -102,48 +109,68 @@
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 20px;
-      box-shadow: 0 6px 18px rgba(14, 165, 233, 0.08);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      transition: border-color 0.2s;
+    }
+
+    .card:hover {
+      border-color: var(--border-glow);
     }
 
     .card h2 {
-      font-size: 1.1rem;
-      color: var(--primary-dark);
+      font-size: 1.05rem;
+      color: var(--primary);
       margin-bottom: 14px;
-      padding-bottom: 8px;
-      border-bottom: 2px solid #e0f2fe;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
       align-items: center;
+      letter-spacing: 0.4px;
     }
 
     .form-group {
-      margin-bottom: 13px;
+      margin-bottom: 14px;
     }
 
     label {
       display: block;
-      font-size: 0.83rem;
+      font-size: 0.82rem;
       font-weight: 600;
       color: var(--text-muted);
-      margin-bottom: 5px;
+      margin-bottom: 6px;
     }
 
     input, textarea {
       width: 100%;
       padding: 10px 12px;
-      border: 1.5px solid var(--border);
+      border: 1px solid var(--border);
       border-radius: 10px;
-      font-size: 0.92rem;
-      background: #f8fafc;
-      color: var(--text-dark);
+      font-size: 0.9rem;
+      background: var(--bg-input);
+      color: var(--text-main);
       transition: 0.2s;
+    }
+
+    input::placeholder, textarea::placeholder {
+      color: #475569;
     }
 
     input:focus, textarea:focus {
       outline: none;
       border-color: var(--primary);
-      background: #fff;
-      box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.15);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+    }
+
+    input[type="file"]::file-selector-button {
+      background: #1e293b;
+      color: var(--primary);
+      border: 1px solid var(--border-glow);
+      padding: 6px 12px;
+      border-radius: 6px;
+      margin-right: 10px;
+      cursor: pointer;
+      font-weight: 600;
     }
 
     textarea {
@@ -161,31 +188,32 @@
       border: none;
       border-radius: 10px;
       font-weight: 700;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       cursor: pointer;
       transition: 0.2s;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
+      white-space: nowrap;
     }
 
     .btn-primary {
       background: var(--primary);
-      color: #fff;
+      color: #04101d;
     }
 
     .btn-primary:hover {
-      background: var(--primary-dark);
+      background: var(--primary-hover);
     }
 
     .btn-success {
       background: var(--success);
-      color: #fff;
+      color: #03150e;
     }
 
     .btn-success:hover {
-      background: #059669;
+      background: var(--success-hover);
     }
 
     .btn-danger {
@@ -194,22 +222,23 @@
     }
 
     .btn-danger:hover {
-      background: #dc2626;
+      background: var(--danger-hover);
     }
 
     .btn-outline {
-      background: #e0f2fe;
-      color: var(--primary-dark);
+      background: #132238;
+      color: var(--primary);
+      border: 1px solid var(--border-glow);
     }
 
     .btn-outline:hover {
-      background: #bae6fd;
+      background: #1b3150;
     }
 
     .btn-group {
       display: flex;
       gap: 10px;
-      margin-top: 12px;
+      margin-top: 14px;
     }
 
     .btn-group .btn {
@@ -217,51 +246,57 @@
     }
 
     .pairing-box {
-      margin-top: 12px;
+      margin-top: 14px;
       padding: 12px;
-      background: #f0f9ff;
+      background: rgba(56, 189, 248, 0.08);
       border: 1.5px dashed var(--primary);
       border-radius: 10px;
       text-align: center;
-      font-size: 1.25rem;
+      font-size: 1.3rem;
       font-weight: 800;
       letter-spacing: 3px;
-      color: var(--primary-dark);
+      color: var(--primary);
       display: none;
     }
 
     .preview-box {
-      margin-top: 10px;
-      padding: 9px 12px;
-      background: #f0f9ff;
-      border-left: 4px solid var(--primary);
+      margin-top: 12px;
+      padding: 10px 12px;
+      background: var(--bg-input);
+      border-left: 3px solid var(--primary);
       border-radius: 8px;
-      font-size: 0.84rem;
-      color: var(--text-dark);
+      font-size: 0.83rem;
+      color: var(--text-muted);
       word-break: break-word;
     }
 
     .preview-box span {
       font-weight: 700;
-      color: var(--primary-dark);
+      color: var(--primary);
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .preview-box div {
+      color: var(--text-main);
     }
 
     .terminal {
-      background: #0f172a;
-      color: #e2e8f0;
-      border-radius: 14px;
+      background: #04070d;
+      color: #cbd5e1;
+      border-radius: 12px;
       padding: 16px;
       height: 240px;
       overflow-y: auto;
       font-family: 'Consolas', 'Courier New', monospace;
-      font-size: 0.84rem;
-      line-height: 1.5;
-      border: 2px solid #0284c7;
+      font-size: 0.83rem;
+      line-height: 1.55;
+      border: 1px solid var(--border-glow);
     }
 
     .log-success { color: #38bdf8; }
     .log-error { color: #f87171; }
-    .log-info { color: #a5f3fc; }
+    .log-info { color: #94a3b8; }
   </style>
 </head>
 <body>
@@ -305,8 +340,9 @@
         <button class="btn btn-primary" style="width: 100%;" onclick="uploadLines()">
           Upload &amp; Load Lines
         </button>
-        <div class="preview-box" style="margin-top: 12px;">
-          <span>Loaded Lines:</span> <b id="loadedCountText">0</b> lines ready in memory.
+        <div class="preview-box" style="margin-top: 14px;">
+          <span>Memory Status</span>
+          <div><b id="loadedCountText">0</b> lines loaded and ready.</div>
         </div>
       </div>
     </div>
@@ -331,9 +367,9 @@
         </div>
 
         <div class="form-group">
-          <label>Target Name (Tag ke baad &amp; Text se pehle)</label>
+          <label>Target Name (After Tag &amp; Before Text)</label>
           <div class="row-inline">
-            <input type="text" id="gcTargetName" placeholder="e.g. RAVI BHAI" oninput="updateGcPreview()" />
+            <input type="text" id="gcTargetName" placeholder="Enter Target Name" oninput="updateGcPreview()" />
             <button class="btn btn-outline" onclick="updateGcName()">Set Name</button>
           </div>
         </div>
@@ -347,8 +383,8 @@
         </div>
 
         <div class="preview-box">
-          <span>Output Format:</span>
-          <div id="gcPreview">@919876543210 RAVI BHAI [Your Line Text]</div>
+          <span>Output Format Preview</span>
+          <div id="gcPreview">@919876543210 Target Name [Line Text]</div>
         </div>
 
         <div class="btn-group">
@@ -370,9 +406,9 @@
         </div>
 
         <div class="form-group">
-          <label>Target Name (Text se pehle)</label>
+          <label>Target Name (Before Text)</label>
           <div class="row-inline">
-            <input type="text" id="dmTargetName" placeholder="e.g. KOJI" oninput="updateDmPreview()" />
+            <input type="text" id="dmTargetName" placeholder="Enter Target Name" oninput="updateDmPreview()" />
             <button class="btn btn-outline" onclick="updateDmName()">Set Name</button>
           </div>
         </div>
@@ -386,8 +422,8 @@
         </div>
 
         <div class="preview-box">
-          <span>Output Format:</span>
-          <div id="dmPreview">KOJI [Your Line Text]</div>
+          <span>Output Format Preview</span>
+          <div id="dmPreview">Target Name [Line Text]</div>
         </div>
 
         <div class="btn-group">
@@ -401,7 +437,7 @@
     <div class="card">
       <h2>
         <span>Live Engine Terminal</span>
-        <button class="btn btn-outline" style="padding: 4px 10px; font-size: 0.78rem;" onclick="clearLogs()">Clear</button>
+        <button class="btn btn-outline" style="padding: 4px 12px; font-size: 0.78rem;" onclick="clearLogs()">Clear</button>
       </h2>
       <div id="terminal" class="terminal"></div>
     </div>
@@ -427,16 +463,14 @@
     function updateGcPreview() {
       const rawTags = document.getElementById('gcTags').value.trim();
       const firstNum = rawTags.split(/[\r\n,]+/)[0]?.replace(/\D/g, '');
-      const tagStr = firstNum ? `@${firstNum}` : '';
-      const nameStr = document.getElementById('gcTargetName').value.trim();
-      const preview = [tagStr, nameStr, '[Line Text]'].filter(Boolean).join(' ');
-      document.getElementById('gcPreview').textContent = preview;
+      const tagStr = firstNum ? `@${firstNum}` : '@Tag';
+      const nameStr = document.getElementById('gcTargetName').value.trim() || 'Target Name';
+      document.getElementById('gcPreview').textContent = `${tagStr} ${nameStr} [Line Text]`;
     }
 
     function updateDmPreview() {
-      const nameStr = document.getElementById('dmTargetName').value.trim();
-      const preview = [nameStr, '[Line Text]'].filter(Boolean).join(' ');
-      document.getElementById('dmPreview').textContent = preview;
+      const nameStr = document.getElementById('dmTargetName').value.trim() || 'Target Name';
+      document.getElementById('dmPreview').textContent = `${nameStr} [Line Text]`;
     }
 
     function pairBot() {
